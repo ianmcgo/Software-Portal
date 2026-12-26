@@ -6,10 +6,12 @@ Live, once GitHub Pages is on: https://ianmcgo.github.io/Software-Portal/
 
 `index.html` is the whole page. There is no build step.
 
+On a computer the page is a launch console: point at an app to see it on the main screen, click its name or Launch to open it. On phones and tablets every app is a card. The planet and stars are a small WebGL shader; without WebGL the page keeps a plain gradient.
+
 ## Add an app
 
-1. Put a screenshot in `img/` as a WebP (760 x 570 for a quick tool, 1100 x 688 for a big card).
-2. Copy one of the `<article class="app">` blocks in `index.html` and change the image, link, name and description.
+1. Put a screenshot in `img/` as a WebP, about 1100 px wide.
+2. Copy one of the `<li class="app">` blocks in `index.html` and change the icon, link, name, image and description. Only the first app should have the class `on`.
 3. Update "Seven apps" in the intro line and in the `og:description` tag.
 
-The Archivo font in `fonts/` is under the SIL Open Font License.
+The Michroma and Saira fonts in `fonts/` are under the SIL Open Font License.

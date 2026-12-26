@@ -3,171 +3,323 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Software by Ian McGonigal</title>
+<title>Software Portal by Ian McGonigal</title>
 <meta name="description" content="Browser apps by Ian McGonigal: a tile RPG maker, Classic Traveller, a page layout editor, and tools for GIFs, PDFs, quest pages and card scans.">
-<meta property="og:title" content="Software by Ian McGonigal">
+<meta name="theme-color" content="#03080f">
+<meta property="og:title" content="Software Portal by Ian McGonigal">
 <meta property="og:description" content="Seven apps that run in your browser. Nothing to install.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://ianmcgo.github.io/Software-Portal/">
 <meta property="og:image" content="https://ianmcgo.github.io/Software-Portal/img/rpg-maker.webp">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23173f35'/%3E%3Cpath d='M7 7h8v8H7zM17 7h8v8h-8zM7 17h8v8H7z' fill='%23f3f5f1'/%3E%3Cpath d='M17 17h8v8h-8z' fill='%23f2b632'/%3E%3C/svg%3E">
-<link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 1l13 7.500v15L16 31 3 23.500v-15z' fill='%23072237' stroke='%2349c8ff' stroke-width='2'/%3E%3Cpath d='M13 10l7 6-7 6z' fill='%239fe6ff'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/saira-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/michroma-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-@font-face{font-family:Archivo;src:url(fonts/archivo-latin.woff2) format("woff2");font-weight:400 800;font-stretch:75% 125%;font-display:swap}
+@font-face{font-family:Saira;src:url(fonts/saira-latin.woff2) format("woff2");font-weight:400 700;font-stretch:75% 100%;font-display:swap}
+@font-face{font-family:Michroma;src:url(fonts/michroma-latin.woff2) format("woff2");font-display:swap}
 :root{
-  color-scheme:light dark;
-  --bg:light-dark(#e6ebe7,#101714);
-  --card:light-dark(#fbfcfa,#1a2420);
-  --ink:light-dark(#14231d,#e9f0eb);
-  --soft:light-dark(#4a5a52,#a6b6ad);
-  --edge:light-dark(#c6d0c9,#2e3d36);
-  --foot:#173f35;
-  --foot-ink:#f3f5f1;
-  --foot-soft:#b9cdc3;
-  --gold:#f2b632;
-  --r:10px;
+  color-scheme:dark;
+  --void:#03080f;
+  --glass:rgba(5,20,36,.86);
+  --text:#d9f1ff;
+  --dim:#93b8d0;
+  --cy:#49c8ff;
+  --cy-hi:#b4ecff;
+  --gold:#ffc04a;
+  --head:Michroma,"Eurostile Extended",system-ui,sans-serif;
+  --frame:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cdefs%3E%3ClinearGradient id='m' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%236f8ea6'/%3E%3Cstop offset='.12' stop-color='%23344e64'/%3E%3Cstop offset='.6' stop-color='%231b2e40'/%3E%3Cstop offset='1' stop-color='%230e1b28'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill-rule='evenodd' fill='url(%23m)' d='M26 1H134L159 26V134L134 159H26L1 134V26ZM34 13L13 34V126L34 147H126L147 126V34L126 13Z'/%3E%3Cpath fill='none' stroke='%2393b7cf' stroke-opacity='.75' d='M26.500 1.500H133.500L158.500 26.500V133.500L133.500 158.500H26.500L1.500 133.500V26.500Z'/%3E%3Cpath fill='none' stroke='%2349c8ff' stroke-width='5' stroke-opacity='.22' d='M34 14L14 34V126L34 146H126L146 126V34L126 14Z'/%3E%3Cpath fill='none' stroke='%237bdcff' stroke-width='1.500' d='M34 14L14 34V126L34 146H126L146 126V34L126 14Z'/%3E%3Cg fill='%2349c8ff'%3E%3Cpath d='M8 27L27 8h5L8 32zM133 8L152 27v5L128 8zM8 128L32 152h-5L8 133zM152 128v5L133 152h-5z'/%3E%3C/g%3E%3Cg fill='%2309141f'%3E%3Cpath d='M38 5h9v3h-9zM113 5h9v3h-9zM38 152h9v3h-9zM113 152h9v3h-9zM5 38h3v9H5zM5 113h3v9H5zM152 38h3v9h-3zM152 113h3v9h-3z'/%3E%3C/g%3E%3C/svg%3E");
 }
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.55 Archivo,system-ui,sans-serif}
-.wrap{width:min(1160px,100% - 40px);margin-inline:auto}
-h1,h2,h3,p{margin:0}
-h1,h2,h3{line-height:1.12;text-wrap:balance}
-a{color:inherit}
-:focus-visible{outline:3px solid light-dark(#1b6b55,#f2b632);outline-offset:3px;border-radius:4px}
+html{-webkit-text-size-adjust:100%;background:radial-gradient(90% 70% at 85% 0,#0d3557 0,transparent 65%),radial-gradient(70% 60% at 0 100%,#0a2a44 0,transparent 65%),var(--void);background-attachment:fixed}
+body{margin:0;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;color:var(--text);font:400 1.0625rem/1.5 Saira,system-ui,sans-serif;}
+#sky{position:fixed;inset:0;width:100%;height:100%;z-index:-1}
+h1,h2,h3,p,ul{margin:0;padding:0}
+ul{list-style:none}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1520px,100% - 32px);margin-inline:auto}
 
-header{padding:clamp(40px,7vw,80px) 0 clamp(28px,4vw,44px)}
-h1{font-size:clamp(2.1rem,1.2rem + 4vw,4rem);font-weight:800;font-stretch:118%;letter-spacing:-.025em}
-header p{margin-top:16px;font-size:1.1875rem;color:var(--soft);max-width:70ch;text-wrap:balance}
+header{padding:26px 0 20px;display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:10px 32px}
+h1{font:400 clamp(1.4rem,.9rem + 2.3vw,2.4rem)/1.15 var(--head);color:#f2fbff;text-shadow:0 0 22px rgba(73,200,255,.75),0 0 3px rgba(180,236,255,.6)}
+header p{color:var(--text);text-shadow:0 1px 4px #000,0 0 14px #000}
+h1 + p{padding-bottom:3px}
 
-h2{font-size:1.5rem;font-weight:700;font-stretch:110%;margin:clamp(48px,6vw,72px) 0 20px}
-h2.first{margin-top:0}
-h3{font-size:1.375rem;font-weight:700;font-stretch:108%}
-.app p{color:var(--soft);margin-top:8px;max-width:60ch}
+/* Metal frame, drawn as a nine-slice so corners never stretch */
+.frame{border:36px solid transparent;border-image:var(--frame) 48/36px;position:relative}
+.frame::before{content:"";position:absolute;inset:-28px;z-index:-1;background:var(--glass);
+  clip-path:polygon(18px 0,calc(100% - 18px) 0,100% 18px,100% calc(100% - 18px),calc(100% - 18px) 100%,18px 100%,0 calc(100% - 18px),0 18px)}
 
-.app{position:relative;background:var(--card);border:1px solid var(--edge);border-radius:var(--r);overflow:hidden}
-.app img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
-.app h3 a{text-decoration:none}
-.app h3 a::after{content:"";position:absolute;inset:0;border-radius:var(--r)}
-.app:hover h3 a,.app h3 a:focus-visible{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
-.app h3 a:focus-visible{outline:none}
-.app:has(a:focus-visible){outline:3px solid light-dark(#1b6b55,#f2b632);outline-offset:3px}
-.shot{overflow:hidden;background:var(--edge)}
+h2{font:400 .8125rem/1.3 var(--head);color:var(--cy);margin:0 0 10px}
+.group + .group{margin-top:22px}
 
-.big{display:grid;gap:24px}
-.big .text{padding:22px 24px 26px}
-.big .shot{aspect-ratio:16/10}
-.small{display:grid;gap:20px}
-.small .app{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr}
-.small .shot{aspect-ratio:16/9}
-.small .text{padding:18px 20px 22px}
-.small h3{font-size:1.1875rem}
+.hex{flex:none;width:40px;height:44px;display:grid;place-items:center;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:linear-gradient(#1a5a86,#0a2b47)}
+.hex svg{width:22px;height:22px;fill:none;stroke:var(--cy-hi);stroke-width:1.6;stroke-linejoin:round}
+h3{font:inherit}
+.row{display:flex;align-items:center;gap:12px;min-height:54px;padding:5px 14px 5px 8px;font-weight:600;font-size:1.125rem;position:relative}
 
-@media (min-width:540px){
-  .small .app{grid-template-columns:38% minmax(0,1fr);grid-template-rows:auto}
-  .small .shot{aspect-ratio:auto;position:relative;min-height:176px}
-  .small .shot img{position:absolute;inset:0;object-position:top left}
+.shot{position:relative;overflow:hidden;background:#04101c}
+.shot img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
+.shot::after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 0 1px rgba(123,220,255,.55),inset 0 0 42px rgba(20,110,170,.55);
+  background:repeating-linear-gradient(rgba(6,30,52,.08) 0 1px,transparent 1px 3px)}
+.brief p{color:var(--text);max-width:62ch}
+.brief b{display:none}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:8px 30px;font:400 .9375rem/1.2 var(--head);color:#f1fbff;text-align:center;white-space:nowrap;
+  --c1:#2c93d2;--c2:#0b3d66;--e:#8fe0ff;--cut:14px;
+  background:linear-gradient(var(--c1),var(--c2) 58%,color-mix(in srgb,var(--c2),var(--c1) 45%)) padding-box,var(--e) border-box;border:2px solid transparent;
+  clip-path:polygon(var(--cut) 0,100% 0,100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,0 100%,0 var(--cut));
+  box-shadow:inset 0 0 16px color-mix(in srgb,var(--e),transparent 45%);text-shadow:0 1px 4px rgba(0,0,0,.7)}
+.btn:hover{filter:brightness(1.25)}
+.btn:active{filter:brightness(.9)}
+.btn.gold{--c1:#c97f13;--c2:#5a3204;--e:#ffd98a}
+.go{--c1:#1fa35a;--c2:#07482a;--e:#8dffbd;min-width:190px;font-size:1.0625rem}
+a:focus-visible{outline:none}
+.btn:focus-visible{border-color:#fff;background:linear-gradient(var(--c1),var(--c2)) padding-box,#fff border-box;box-shadow:inset 0 0 0 3px #fff}
+.row:focus-visible{box-shadow:inset 0 0 0 3px #fff}
+
+/* Cards: phones, tablets and touch screens */
+.app{background:var(--glass);border:1px solid rgba(73,200,255,.5);
+  clip-path:polygon(18px 0,100% 0,100% calc(100% - 18px),calc(100% - 18px) 100%,0 100%,0 18px);
+  background-image:linear-gradient(135deg,var(--cy) 13px,transparent 14px),linear-gradient(-45deg,var(--cy) 13px,transparent 14px)}
+.row{padding-left:20px}
+.deck .shot{aspect-ratio:16/10}
+.brief{padding:16px 20px 24px;display:grid;gap:18px;justify-items:start}
+.group ul{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+.group + .group{margin-top:36px}
+.rail{display:none}
+
+/* Launch console: wide screens with a mouse */
+@media (min-width:960px) and (hover:hover){
+  .deck{position:relative;flex:1;display:grid;grid-template-columns:352px minmax(0,1fr);gap:14px;min-height:590px;max-height:800px}
+  .rail{display:block}
+  .rail.frame{border-width:30px;border-image-width:30px;grid-column:1;grid-row:1}
+  .rail.frame::before{inset:-23px}
+  .list{grid-column:1;grid-row:1;padding:30px 24px;align-self:center;z-index:1}
+  .view{grid-column:2;grid-row:1}
+  .group ul{display:grid;grid-template-columns:none;gap:6px}
+  .group + .group{margin-top:20px}
+  .app{background:none;border:0;clip-path:none}
+  .row{padding-left:6px;background:linear-gradient(90deg,rgba(30,100,150,.42),rgba(10,40,66,.25));
+    clip-path:polygon(0 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%)}
+  .on .row{color:#fff;background:linear-gradient(90deg,#1d86c4,#0d4670 70%,#125d90);box-shadow:inset 0 2px 0 #9be4ff,inset 0 -1px 0 #49c8ff;text-shadow:0 0 12px var(--cy-hi)}
+  .on .row:focus-visible{box-shadow:inset 0 0 0 3px #fff}
+  .on .hex{background:linear-gradient(#ffd27a,#b26a0c)}
+  .on .hex svg{stroke:#1d1000;stroke-width:1.9}
+  .panel{position:absolute;left:388px;right:22px;top:22px;bottom:22px;display:grid;grid-template-rows:minmax(0,1fr) auto;visibility:hidden}
+  .on .panel{visibility:visible}
+  .deck .shot{aspect-ratio:auto;clip-path:polygon(16px 0,calc(100% - 16px) 0,100% 16px,100% 100%,0 100%,0 16px)}
+  .brief{grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:28px;padding:18px 18px 10px;min-height:132px}
+  .brief b{display:block;font:400 1.25rem/1.3 var(--head);color:#fff;margin-bottom:6px;text-shadow:0 0 14px rgba(73,200,255,.7)}
+  .brief p{line-height:1.42}
 }
-@media (min-width:800px){
-  .big{grid-template-columns:1fr 1fr}
-  .lead{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr)}
-  .lead .text{padding:36px;align-self:center}
-  .lead h3{font-size:clamp(1.75rem,2.8vw,2.375rem);font-weight:800}
-  .lead p{margin-top:14px}
+@media (min-width:960px) and (hover:hover) and (max-height:820px){
+  header{padding:14px 0 10px}
+  .deck{min-height:480px}
+  .row{min-height:48px}
+  .group + .group{margin-top:12px}
+  h2{margin-bottom:6px}
+  footer{margin-top:12px}
+  .dock{padding-block:18px 10px;gap:8px}
 }
-@media (min-width:1000px){.small{grid-template-columns:1fr 1fr}}
+@media (min-width:700px) and (max-width:1010px){.group:first-child .app:last-child{grid-column:1/-1}}
+@media (min-width:960px) and (hover:hover){.group:first-child .app:last-child{grid-column:auto}}
+@media (max-width:959px),(hover:none){.view{display:none}.deck{padding-top:6px}}
+
+footer{margin-top:26px;position:relative}
+.dock{width:min(920px,100%);margin-inline:auto;padding:26px 56px 18px;position:relative;isolation:isolate;display:grid;justify-items:center;gap:14px;text-align:center}
+.dock::before,.dock::after{content:"";position:absolute;inset:0;z-index:-1;--k:44px;clip-path:polygon(var(--k) 0,30% 0,calc(30% + 12px) 8px,calc(70% - 12px) 8px,70% 0,calc(100% - var(--k)) 0,100% 100%,0 100%)}
+.dock::before{background:linear-gradient(#a6d9f5,#3c6382 14%,#16293a)}
+.dock::after{inset:2px 3px 0;background:linear-gradient(#2c4559,#142432 40%,#0a141e)}
+.links{display:flex;flex-wrap:wrap;justify-content:center;gap:14px}
+.fine{font-size:.875rem;color:var(--dim);text-wrap:balance}
+@media (max-width:620px){.dock{padding-inline:28px}.dock::before,.dock::after{--k:20px}.links,.links .btn{width:100%}header{padding-top:32px}.go{width:100%}.app .brief{justify-items:stretch}}
+
 @media (prefers-reduced-motion:no-preference){
-  .app{transition:border-color .15s}
-  .app img{transition:transform .3s cubic-bezier(.2,.8,.2,1)}
-  .app:hover img{transform:scale(1.02)}
+  .row,.btn{transition:filter .15s}
+  @media (min-width:960px) and (hover:hover){
+    .on .shot img{animation:tune .32s cubic-bezier(.2,.8,.2,1)}
+    .on .shot::before{content:"";position:absolute;z-index:1;inset:0 0 auto;height:3px;background:var(--cy-hi);box-shadow:0 0 22px 6px var(--cy);animation:scan .38s ease-out both}
+    .rail.frame{animation:inL .45s cubic-bezier(.2,.8,.2,1)}
+    .view{animation:inR .45s cubic-bezier(.2,.8,.2,1)}
+  }
 }
-.app:hover{border-color:var(--soft)}
-
-footer{margin-top:clamp(64px,8vw,104px);background:var(--foot);color:var(--foot-ink);padding:clamp(40px,6vw,64px) 0 36px}
-footer h2{margin:0;font-size:clamp(1.5rem,1.2rem + 1.4vw,2.125rem);font-weight:800}
-footer .links{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
-.btn{display:inline-flex;align-items:center;min-height:48px;padding:10px 22px;border-radius:8px;font-weight:700;text-decoration:none;border:2px solid var(--gold);background:var(--gold);color:#1c1a10}
-.btn:hover{background:#ffcb58;border-color:#ffcb58}
-.btn.alt{background:none;color:var(--foot-ink);border-color:#7fa596}
-.btn.alt:hover{background:#21554a;border-color:var(--foot-ink)}
-footer :focus-visible{outline-color:#fff}
-.fine{margin-top:36px;font-size:.875rem;color:var(--foot-soft);max-width:75ch}
+@keyframes tune{from{clip-path:inset(0 0 100%);filter:brightness(2.2) saturate(.3)}to{clip-path:inset(0);filter:none}}
+@keyframes scan{from{transform:none;opacity:1}90%{opacity:1}to{transform:translateY(560px);opacity:0}}
+@keyframes inL{from{transform:translateX(-40px);opacity:0}}
+@keyframes inR{from{transform:translateX(40px);opacity:0}}
 </style>
 </head>
 <body>
+<canvas id="sky" aria-hidden="true"></canvas>
 <header class="wrap">
-  <h1>Software by Ian&nbsp;McGonigal</h1>
-  <p>Seven apps that run in your browser. Nothing to install: pick one and it opens.</p>
+  <h1>Ian McGonigal Software&nbsp;Portal</h1>
+  <p>Seven apps that run in your browser. Nothing to install.</p>
 </header>
 
-<main class="wrap">
-  <h2 class="first">Make and play</h2>
-  <section class="big" aria-label="Make and play">
-    <article class="app lead">
-      <div class="shot"><img src="img/rpg-maker.webp" width="1200" height="750" alt="The RPG maker's map editor, showing a small village with two houses, a pond and a tile palette" fetchpriority="high"></div>
-      <div class="text">
-        <h3><a href="https://ianmcgo.github.io/RPG-Engine/dist/">Tile RPG Maker</a></h3>
-        <p>Make your own 16-bit style RPG. Paint maps with tiles, link them with doors, write events, add items and equipment, then press Play to try your game.</p>
-      </div>
-    </article>
-    <article class="app">
-      <div class="shot"><img src="img/classic-traveller.webp" width="1100" height="688" alt="A Classic Traveller subsector map with worlds joined by trade routes"></div>
-      <div class="text">
-        <h3><a href="https://ianmcgo.github.io/CTC">Classic Traveller</a></h3>
-        <p>Rules and charts for the classic science fiction RPG, with characters, ships and worlds made for you, and solo play. Works offline after your first visit.</p>
-      </div>
-    </article>
-    <article class="app">
-      <div class="shot"><img src="img/simple-producer.webp" width="1100" height="688" alt="A page being laid out in Simple Producer, with a title, body text, a side box and a table"></div>
-      <div class="text">
-        <h3><a href="https://ianmcgo.github.io/simple-producer/">Simple Producer</a></h3>
-        <p>Lay out printed pages with text, images and tables. Start blank or build over a PDF or Word file, then print or save as PDF.</p>
-      </div>
-    </article>
-  </section>
-
-  <h2>Quick tools</h2>
-  <section class="small" aria-label="Quick tools">
-    <article class="app">
-      <div class="shot"><img src="img/video-to-gif.webp" width="760" height="570" alt="" loading="lazy"></div>
-      <div class="text">
-        <h3><a href="https://ianmcgo.github.io/Video-to-Gif/">Video to GIF</a></h3>
-        <p>Trim a clip from a video, set the size and frame rate, and download it as a GIF.</p>
-      </div>
-    </article>
-    <article class="app">
-      <div class="shot"><img src="img/anyflip-to-pdf.webp" width="760" height="570" alt="" loading="lazy"></div>
-      <div class="text">
-        <h3><a href="https://ianmcgo.github.io/AnyFlip-Downloader/">AnyFlip to PDF</a></h3>
-        <p>Paste an AnyFlip book link, choose the pages, and save them as a PDF. For books you own or may download.</p>
-      </div>
-    </article>
-    <article class="app">
-      <div class="shot"><img src="img/quest-page-printer.webp" width="760" height="570" alt="" loading="lazy"></div>
-      <div class="text">
-        <h3><a href="https://ianmcgo.github.io/WOWHead-Quest-Printer/">Quest Page Printer</a></h3>
-        <p>Turn Wowhead quest pages into clean pages you can print or save as PDF.</p>
-      </div>
-    </article>
-    <article class="app">
-      <div class="shot"><img src="img/border-cropper.webp" width="760" height="570" alt="" loading="lazy"></div>
-      <div class="text">
-        <h3><a href="https://ianmcgo.github.io/Card-Border-Cropper/">MTG Border Cropper</a></h3>
-        <p>Drop in Magic card scans and the borders are found and trimmed off, one card or a whole batch.</p>
-      </div>
-    </article>
-  </section>
+<main class="wrap deck">
+  <div class="rail frame" aria-hidden="true"></div>
+  <div class="view frame" aria-hidden="true"></div>
+  <div class="list">
+    <section class="group">
+      <h2>Make and play</h2>
+      <ul>
+        <li class="app on">
+          <h3><a class="row" href="https://ianmcgo.github.io/RPG-Engine/dist/"><span class="hex"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4z"/><path d="M14 16.5h5M16.5 14v5"/></svg></span>Tile RPG Maker</a></h3>
+          <div class="panel">
+            <div class="shot"><img src="img/rpg-maker.webp" width="1200" height="750" alt="The RPG maker's map editor, showing a small village with two houses, a pond and a tile palette" fetchpriority="high"></div>
+            <div class="brief">
+              <p><b>Tile RPG Maker</b>Make your own 16-bit style RPG. Paint maps with tiles, link them with doors, write events, add items and equipment, then press Play to try your game.</p>
+              <a class="btn go" href="https://ianmcgo.github.io/RPG-Engine/dist/" aria-label="Launch Tile RPG Maker">Launch</a>
+            </div>
+          </div>
+        </li>
+        <li class="app">
+          <h3><a class="row" href="https://ianmcgo.github.io/CTC"><span class="hex"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M3 16c-1.5 2 1 3 7 .5S22.5 9.5 21 8"/></svg></span>Classic Traveller</a></h3>
+          <div class="panel">
+            <div class="shot"><img src="img/classic-traveller.webp" width="1100" height="688" alt="A Classic Traveller subsector map with worlds joined by trade routes"></div>
+            <div class="brief">
+              <p><b>Classic Traveller</b>Rules and charts for the classic science fiction RPG, with characters, ships and worlds made for you, and solo play. Works offline after your first visit.</p>
+              <a class="btn go" href="https://ianmcgo.github.io/CTC" aria-label="Launch Classic Traveller">Launch</a>
+            </div>
+          </div>
+        </li>
+        <li class="app">
+          <h3><a class="row" href="https://ianmcgo.github.io/simple-producer/"><span class="hex"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h10l4 4v14H5zM15 3v4h4M8 11h8M8 14h8M8 17h5"/></svg></span>Simple Producer</a></h3>
+          <div class="panel">
+            <div class="shot"><img src="img/simple-producer.webp" width="1100" height="688" alt="A page being laid out in Simple Producer, with a title, body text, a side box and a table"></div>
+            <div class="brief">
+              <p><b>Simple Producer</b>Lay out printed pages with text, images and tables. Start blank or build over a PDF or Word file, then print or save as PDF.</p>
+              <a class="btn go" href="https://ianmcgo.github.io/simple-producer/" aria-label="Launch Simple Producer">Launch</a>
+            </div>
+          </div>
+        </li>
+      </ul>
+    </section>
+    <section class="group">
+      <h2>Quick tools</h2>
+      <ul>
+        <li class="app">
+          <h3><a class="row" href="https://ianmcgo.github.io/Video-to-Gif/"><span class="hex"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM7 5v14M17 5v14M3 9.5h4M3 14.5h4M17 9.5h4M17 14.5h4"/></svg></span>Video to GIF</a></h3>
+          <div class="panel">
+            <div class="shot"><img src="img/video-to-gif.webp" width="1140" height="855" alt="Video to GIF with a clip loaded and ready to trim"></div>
+            <div class="brief">
+              <p><b>Video to GIF</b>Trim a clip from a video, set the size and frame rate, and download it as a GIF.</p>
+              <a class="btn go" href="https://ianmcgo.github.io/Video-to-Gif/" aria-label="Launch Video to GIF">Launch</a>
+            </div>
+          </div>
+        </li>
+        <li class="app">
+          <h3><a class="row" href="https://ianmcgo.github.io/AnyFlip-Downloader/"><span class="hex"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-3-2-6-2-9-1v13c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1zM12 6v13"/></svg></span>AnyFlip to PDF</a></h3>
+          <div class="panel">
+            <div class="shot"><img src="img/anyflip-to-pdf.webp" width="1140" height="855" alt="AnyFlip to PDF, with a box for the book link"></div>
+            <div class="brief">
+              <p><b>AnyFlip to PDF</b>Paste an AnyFlip book link, choose the pages, and save them as a PDF. For books you own or may download.</p>
+              <a class="btn go" href="https://ianmcgo.github.io/AnyFlip-Downloader/" aria-label="Launch AnyFlip to PDF">Launch</a>
+            </div>
+          </div>
+        </li>
+        <li class="app">
+          <h3><a class="row" href="https://ianmcgo.github.io/WOWHead-Quest-Printer/"><span class="hex"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3h4l-.7 11h-2.6zM10.3 17.5h3.4V21h-3.4z"/></svg></span>Quest Page Printer</a></h3>
+          <div class="panel">
+            <div class="shot"><img src="img/quest-page-printer.webp" width="1140" height="855" alt="Quest Page Printer, with its bookmark button and a box for a saved page"></div>
+            <div class="brief">
+              <p><b>Quest Page Printer</b>Turn Wowhead quest pages into clean pages you can print or save as PDF.</p>
+              <a class="btn go" href="https://ianmcgo.github.io/WOWHead-Quest-Printer/" aria-label="Launch Quest Page Printer">Launch</a>
+            </div>
+          </div>
+        </li>
+        <li class="app">
+          <h3><a class="row" href="https://ianmcgo.github.io/Card-Border-Cropper/"><span class="hex"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2v15h15M2 7h15v15"/></svg></span>MTG Border Cropper</a></h3>
+          <div class="panel">
+            <div class="shot"><img src="img/border-cropper.webp" width="1140" height="855" alt="MTG Border Cropper with a sample card loaded"></div>
+            <div class="brief">
+              <p><b>MTG Border Cropper</b>Drop in Magic card scans and the borders are found and trimmed off, one card or a whole batch.</p>
+              <a class="btn go" href="https://ianmcgo.github.io/Card-Border-Cropper/" aria-label="Launch MTG Border Cropper">Launch</a>
+            </div>
+          </div>
+        </li>
+      </ul>
+    </section>
+  </div>
 </main>
 
 <footer>
-  <div class="wrap">
-    <h2>More from Ian</h2>
+  <div class="dock">
     <div class="links">
-      <a class="btn" href="https://www.patreon.com/cw/ianmcg">Support on Patreon</a>
-      <a class="btn alt" href="https://ianmcgo.github.io/website/">Visit my website</a>
+      <a class="btn gold" href="https://www.patreon.com/cw/ianmcg">Support on Patreon</a>
+      <a class="btn" href="https://ianmcgo.github.io/website/">Visit my website</a>
     </div>
     <p class="fine">Created by Ian McGonigal. Not affiliated with AnyFlip, Wowhead, Blizzard, Wizards of the Coast or the publishers of Traveller.</p>
   </div>
 </footer>
+
+<script>
+// Pointing at or tabbing to an app shows it on the main screen. Clicking its name opens it.
+const apps = [...document.querySelectorAll('.app')];
+const show = app => { if (!app.classList.contains('on')) apps.forEach(a => a.classList.toggle('on', a === app)); };
+let wait;
+for (const app of apps) {
+  const row = app.querySelector('.row');
+  // The short delay lets the pointer cross other rows on its way to the Launch button.
+  row.addEventListener('pointerenter', () => { clearTimeout(wait); wait = setTimeout(show, 80, app); });
+  row.addEventListener('pointerleave', () => clearTimeout(wait));
+  row.addEventListener('focus', () => show(app));
+}
+
+// Planet and stars. Without WebGL the CSS gradient stays.
+(() => {
+  const cv = document.getElementById('sky'), gl = cv.getContext('webgl', { antialias: false, powerPreference: 'low-power' });
+  if (!gl) return cv.remove();
+  const frag = `precision highp float;uniform vec2 r;uniform float t;
+float h(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+float fbm(vec2 p){float a=.5,s=0.;for(int i=0;i<5;i++){s+=a*n(p);p=mat2(1.6,1.2,-1.2,1.6)*p;a*=.5;}return s;}
+vec3 stars(vec2 p,float k,float d){vec2 g=p*k,i=floor(g);float a=h(i+d);vec2 o=vec2(h(i+d+3.1),h(i+d+7.7))*.6+.2;float l=length(fract(g)-o);
+ return a>.86?mix(vec3(.6,.82,1),vec3(1,.85,.65),h(i+9.))*smoothstep(.11,.0,l)*(a-.86)*7.*(.8+.2*sin(t*.8+a*80.)):vec3(0);}
+void main(){
+ vec2 p=(gl_FragCoord.xy-.5*r)/r.y;float asp=r.x/r.y;
+ float neb=fbm(p*1.7+vec2(t*.004,3.)),neb2=fbm(p*2.6+neb*1.5+8.);
+ vec3 c=vec3(.008,.022,.045)+vec3(.02,.14,.26)*pow(neb,2.)*1.5+vec3(.02,.2,.27)*pow(neb2,3.)*1.3;
+ c+=stars(p+t*.0006,26.,0.)+stars(p+t*.0012,13.,5.)*1.2;
+ float z=min(1.,asp*.85);vec2 o=vec2(asp*.5-.10*z,.5-.09*z);float R=.5*z;vec2 q=(p-o)/R;float d=length(q);
+ vec3 L=normalize(vec3(-.75,.35,.38));
+ if(d<1.){
+  vec3 N=vec3(q,sqrt(1.-d*d));float a=.35;N.xy=mat2(cos(a),-sin(a),sin(a),cos(a))*N.xy;
+  vec2 u=vec2(atan(N.x,N.z)+t*.006,asin(clamp(N.y,-1.,1.)));
+  float land=fbm(u*2.6+4.),det=fbm(u*9.),cl=smoothstep(.5,.78,fbm(u*vec2(3.,6.)+vec2(t*.004,land)));
+  vec3 s=mix(vec3(.015,.07,.13),mix(vec3(.17,.15,.13),vec3(.34,.25,.17),det),smoothstep(.46,.56,land));
+  s=mix(s,vec3(.55,.68,.76),cl*.7);
+  float li=dot(vec3(q,sqrt(1.-d*d)),L),day=smoothstep(-.12,.7,li);
+  vec3 city=vec3(1.,.6,.22)*smoothstep(.62,.8,n(u*130.))*smoothstep(.5,.6,land)*smoothstep(.12,-.1,li)*(1.-cl);
+  c=s*day*1.1+city*.45+vec3(.12,.5,.85)*pow(d,7.)*(day*.6+.05);
+ }
+ float rim=exp(-max(d-1.,0.)*17.)*step(1.,d)*smoothstep(-.75,.8,dot(normalize(q),normalize(L.xy)));
+ c+=vec3(.16,.6,1.)*rim*.5;
+ gl_FragColor=vec4(pow(c,vec3(.86)),1);}`;
+  const mk = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s; };
+  const pr = gl.createProgram();
+  gl.attachShader(pr, mk(gl.VERTEX_SHADER, 'attribute vec2 p;void main(){gl_Position=vec4(p,0,1);}'));
+  gl.attachShader(pr, mk(gl.FRAGMENT_SHADER, frag));
+  gl.linkProgram(pr);
+  if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return cv.remove();
+  gl.useProgram(pr);
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+  gl.enableVertexAttribArray(0); gl.bindAttribLocation(pr, 0, 'p');
+  gl.vertexAttribPointer(gl.getAttribLocation(pr, 'p'), 2, gl.FLOAT, false, 0, 0);
+  const uR = gl.getUniformLocation(pr, 'r'), uT = gl.getUniformLocation(pr, 't');
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  const draw = ms => { gl.uniform2f(uR, cv.width, cv.height); gl.uniform1f(uT, ms / 1000); gl.drawArrays(gl.TRIANGLES, 0, 3); };
+  const size = () => {
+    const k = Math.min(1, 1500 / Math.max(innerWidth, innerHeight));
+    cv.width = innerWidth * k; cv.height = innerHeight * k;
+    gl.viewport(0, 0, cv.width, cv.height); draw(performance.now());
+  };
+  addEventListener('resize', size); size();
+  // 20 frames a second is plenty for a drift this slow, and is easy on batteries.
+  let last = 0;
+  const tick = ms => { if (!still.matches && ms - last > 50) { last = ms; draw(ms); } requestAnimationFrame(tick); };
+  requestAnimationFrame(tick);
+})();
+</script>
 </body>
 </html>
