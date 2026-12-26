@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Software by Ian McGonigal</title>
+<meta name="description" content="Browser apps by Ian McGonigal: a tile RPG maker, Classic Traveller, a page layout editor, and tools for GIFs, PDFs, quest pages and card scans.">
+<meta property="og:title" content="Software by Ian McGonigal">
+<meta property="og:description" content="Seven apps that run in your browser. Nothing to install.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ianmcgo.github.io/Software-Portal/">
+<meta property="og:image" content="https://ianmcgo.github.io/Software-Portal/img/rpg-maker.webp">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23173f35'/%3E%3Cpath d='M7 7h8v8H7zM17 7h8v8h-8zM7 17h8v8H7z' fill='%23f3f5f1'/%3E%3Cpath d='M17 17h8v8h-8z' fill='%23f2b632'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Archivo;src:url(fonts/archivo-latin.woff2) format("woff2");font-weight:400 800;font-stretch:75% 125%;font-display:swap}
+:root{
+  color-scheme:light dark;
+  --bg:light-dark(#e6ebe7,#101714);
+  --card:light-dark(#fbfcfa,#1a2420);
+  --ink:light-dark(#14231d,#e9f0eb);
+  --soft:light-dark(#4a5a52,#a6b6ad);
+  --edge:light-dark(#c6d0c9,#2e3d36);
+  --foot:#173f35;
+  --foot-ink:#f3f5f1;
+  --foot-soft:#b9cdc3;
+  --gold:#f2b632;
+  --r:10px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.55 Archivo,system-ui,sans-serif}
+.wrap{width:min(1160px,100% - 40px);margin-inline:auto}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{line-height:1.12;text-wrap:balance}
+a{color:inherit}
+:focus-visible{outline:3px solid light-dark(#1b6b55,#f2b632);outline-offset:3px;border-radius:4px}
+
+header{padding:clamp(40px,7vw,80px) 0 clamp(28px,4vw,44px)}
+h1{font-size:clamp(2.1rem,1.2rem + 4vw,4rem);font-weight:800;font-stretch:118%;letter-spacing:-.025em}
+header p{margin-top:16px;font-size:1.1875rem;color:var(--soft);max-width:70ch;text-wrap:balance}
+
+h2{font-size:1.5rem;font-weight:700;font-stretch:110%;margin:clamp(48px,6vw,72px) 0 20px}
+h2.first{margin-top:0}
+h3{font-size:1.375rem;font-weight:700;font-stretch:108%}
+.app p{color:var(--soft);margin-top:8px;max-width:60ch}
+
+.app{position:relative;background:var(--card);border:1px solid var(--edge);border-radius:var(--r);overflow:hidden}
+.app img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
+.app h3 a{text-decoration:none}
+.app h3 a::after{content:"";position:absolute;inset:0;border-radius:var(--r)}
+.app:hover h3 a,.app h3 a:focus-visible{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.app h3 a:focus-visible{outline:none}
+.app:has(a:focus-visible){outline:3px solid light-dark(#1b6b55,#f2b632);outline-offset:3px}
+.shot{overflow:hidden;background:var(--edge)}
+
+.big{display:grid;gap:24px}
+.big .text{padding:22px 24px 26px}
+.big .shot{aspect-ratio:16/10}
+.small{display:grid;gap:20px}
+.small .app{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr}
+.small .shot{aspect-ratio:16/9}
+.small .text{padding:18px 20px 22px}
+.small h3{font-size:1.1875rem}
+
+@media (min-width:540px){
+  .small .app{grid-template-columns:38% minmax(0,1fr);grid-template-rows:auto}
+  .small .shot{aspect-ratio:auto;position:relative;min-height:176px}
+  .small .shot img{position:absolute;inset:0;object-position:top left}
+}
+@media (min-width:800px){
+  .big{grid-template-columns:1fr 1fr}
+  .lead{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr)}
+  .lead .text{padding:36px;align-self:center}
+  .lead h3{font-size:clamp(1.75rem,2.8vw,2.375rem);font-weight:800}
+  .lead p{margin-top:14px}
+}
+@media (min-width:1000px){.small{grid-template-columns:1fr 1fr}}
+@media (prefers-reduced-motion:no-preference){
+  .app{transition:border-color .15s}
+  .app img{transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+  .app:hover img{transform:scale(1.02)}
+}
+.app:hover{border-color:var(--soft)}
+
+footer{margin-top:clamp(64px,8vw,104px);background:var(--foot);color:var(--foot-ink);padding:clamp(40px,6vw,64px) 0 36px}
+footer h2{margin:0;font-size:clamp(1.5rem,1.2rem + 1.4vw,2.125rem);font-weight:800}
+footer .links{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:10px 22px;border-radius:8px;font-weight:700;text-decoration:none;border:2px solid var(--gold);background:var(--gold);color:#1c1a10}
+.btn:hover{background:#ffcb58;border-color:#ffcb58}
+.btn.alt{background:none;color:var(--foot-ink);border-color:#7fa596}
+.btn.alt:hover{background:#21554a;border-color:var(--foot-ink)}
+footer :focus-visible{outline-color:#fff}
+.fine{margin-top:36px;font-size:.875rem;color:var(--foot-soft);max-width:75ch}
+</style>
+</head>
+<body>
+<header class="wrap">
+  <h1>Software by Ian&nbsp;McGonigal</h1>
+  <p>Seven apps that run in your browser. Nothing to install: pick one and it opens.</p>
+</header>
+
+<main class="wrap">
+  <h2 class="first">Make and play</h2>
+  <section class="big" aria-label="Make and play">
+    <article class="app lead">
+      <div class="shot"><img src="img/rpg-maker.webp" width="1200" height="750" alt="The RPG maker's map editor, showing a small village with two houses, a pond and a tile palette" fetchpriority="high"></div>
+      <div class="text">
+        <h3><a href="https://ianmcgo.github.io/RPG-Engine/dist/">Tile RPG Maker</a></h3>
+        <p>Make your own 16-bit style RPG. Paint maps with tiles, link them with doors, write events, add items and equipment, then press Play to try your game.</p>
+      </div>
+    </article>
+    <article class="app">
+      <div class="shot"><img src="img/classic-traveller.webp" width="1100" height="688" alt="A Classic Traveller subsector map with worlds joined by trade routes"></div>
+      <div class="text">
+        <h3><a href="https://ianmcgo.github.io/CTC">Classic Traveller</a></h3>
+        <p>Rules and charts for the classic science fiction RPG, with characters, ships and worlds made for you, and solo play. Works offline after your first visit.</p>
+      </div>
+    </article>
+    <article class="app">
+      <div class="shot"><img src="img/simple-producer.webp" width="1100" height="688" alt="A page being laid out in Simple Producer, with a title, body text, a side box and a table"></div>
+      <div class="text">
+        <h3><a href="https://ianmcgo.github.io/simple-producer/">Simple Producer</a></h3>
+        <p>Lay out printed pages with text, images and tables. Start blank or build over a PDF or Word file, then print or save as PDF.</p>
+      </div>
+    </article>
+  </section>
+
+  <h2>Quick tools</h2>
+  <section class="small" aria-label="Quick tools">
+    <article class="app">
+      <div class="shot"><img src="img/video-to-gif.webp" width="760" height="570" alt="" loading="lazy"></div>
+      <div class="text">
+        <h3><a href="https://ianmcgo.github.io/Video-to-Gif/">Video to GIF</a></h3>
+        <p>Trim a clip from a video, set the size and frame rate, and download it as a GIF.</p>
+      </div>
+    </article>
+    <article class="app">
+      <div class="shot"><img src="img/anyflip-to-pdf.webp" width="760" height="570" alt="" loading="lazy"></div>
+      <div class="text">
+        <h3><a href="https://ianmcgo.github.io/AnyFlip-Downloader/">AnyFlip to PDF</a></h3>
+        <p>Paste an AnyFlip book link, choose the pages, and save them as a PDF. For books you own or may download.</p>
+      </div>
+    </article>
+    <article class="app">
+      <div class="shot"><img src="img/quest-page-printer.webp" width="760" height="570" alt="" loading="lazy"></div>
+      <div class="text">
+        <h3><a href="https://ianmcgo.github.io/WOWHead-Quest-Printer/">Quest Page Printer</a></h3>
+        <p>Turn Wowhead quest pages into clean pages you can print or save as PDF.</p>
+      </div>
+    </article>
+    <article class="app">
+      <div class="shot"><img src="img/border-cropper.webp" width="760" height="570" alt="" loading="lazy"></div>
+      <div class="text">
+        <h3><a href="https://ianmcgo.github.io/Card-Border-Cropper/">MTG Border Cropper</a></h3>
+        <p>Drop in Magic card scans and the borders are found and trimmed off, one card or a whole batch.</p>
+      </div>
+    </article>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <h2>More from Ian</h2>
+    <div class="links">
+      <a class="btn" href="https://www.patreon.com/cw/ianmcg">Support on Patreon</a>
+      <a class="btn alt" href="https://ianmcgo.github.io/website/">Visit my website</a>
+    </div>
+    <p class="fine">Created by Ian McGonigal. Not affiliated with AnyFlip, Wowhead, Blizzard, Wizards of the Coast or the publishers of Traveller.</p>
+  </div>
+</footer>
+</body>
+</html>
