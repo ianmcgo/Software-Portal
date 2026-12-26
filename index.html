@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Software Portal by Ian McGonigal</title>
-<meta name="description" content="Browser apps by Ian McGonigal: a tile RPG maker, Classic Traveller, a page layout editor, and tools for GIFs, PDFs, quest pages and card scans.">
+<meta name="description" content="Browser apps and games by Ian McGonigal: an RPG maker, page layout and PDF tools, tabletop companions, space strategy, a storybook card game and more.">
 <meta name="theme-color" content="#03080f">
 <meta property="og:title" content="Software Portal by Ian McGonigal">
-<meta property="og:description" content="Seven apps that run in your browser. Nothing to install.">
+<meta property="og:description" content="Apps and games that run in your browser. Nothing to install.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://ianmcgo.github.io/Software-Portal/">
 <meta property="og:image" content="https://ianmcgo.github.io/Software-Portal/img/rpg-maker.webp">
@@ -38,10 +38,19 @@ ul{list-style:none}
 a{color:inherit;text-decoration:none}
 .wrap{width:min(1520px,100% - 32px);margin-inline:auto}
 
-header{padding:26px 0 20px;display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:10px 32px}
+header{padding:26px 0 20px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 32px}
+header{display:grid;grid-template-columns:minmax(0,1fr) auto}
+header .tabs{grid-column:2;grid-row:1/3}
 h1{font:400 clamp(1.4rem,.9rem + 2.3vw,2.4rem)/1.15 var(--head);color:#f2fbff;text-shadow:0 0 22px rgba(73,200,255,.75),0 0 3px rgba(180,236,255,.6)}
 header p{color:var(--text);text-shadow:0 1px 4px #000,0 0 14px #000}
-h1 + p{padding-bottom:3px}
+[hidden]{display:none!important}
+.tabs{display:flex;gap:10px}
+.tabs button{min-height:52px;min-width:168px;padding:8px 24px;border:0;cursor:pointer;font:400 1rem/1.2 var(--head);color:var(--cy-hi);
+  background:linear-gradient(#123b5c,#071c30);clip-path:polygon(16px 0,100% 0,100% calc(100% - 16px),calc(100% - 16px) 100%,0 100%,0 16px);box-shadow:inset 0 2px 0 #3c7ea8,inset 0 -2px 0 #235574}
+.tabs button:hover{filter:brightness(1.3)}
+.tabs [aria-selected=true]{color:#fff;background:linear-gradient(#2c93d2,#0b3d66 60%,#17639a);box-shadow:inset 0 3px 0 #b4ecff,inset 0 -2px 0 #49c8ff,inset 0 0 18px rgba(143,224,255,.5);text-shadow:0 0 12px var(--cy-hi)}
+.tabs button:focus-visible{outline:none;box-shadow:inset 0 0 0 3px #fff}
+@media (max-width:959px){header{grid-template-columns:minmax(0,1fr)}header .tabs{grid-column:1;grid-row:auto;margin-top:16px}.tabs button{flex:1;min-width:0;padding-inline:10px}}
 
 /* Metal frame, drawn as a nine-slice so corners never stretch */
 .frame{border:36px solid transparent;border-image:var(--frame) 48/36px;position:relative}
@@ -54,7 +63,7 @@ h2{font:400 .8125rem/1.3 var(--head);color:var(--cy);margin:0 0 10px}
 .hex{flex:none;width:40px;height:44px;display:grid;place-items:center;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:linear-gradient(#1a5a86,#0a2b47)}
 .hex svg{width:22px;height:22px;fill:none;stroke:var(--cy-hi);stroke-width:1.6;stroke-linejoin:round}
 h3{font:inherit}
-.row{display:flex;align-items:center;gap:12px;min-height:54px;padding:5px 14px 5px 8px;font-weight:600;font-size:1.125rem;position:relative}
+.row{display:flex;align-items:center;gap:12px;min-height:50px;padding:3px 14px 3px 8px;font-weight:600;font-size:1.125rem;position:relative}
 
 .shot{position:relative;overflow:hidden;background:#04101c}
 .shot img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
@@ -89,14 +98,14 @@ a:focus-visible{outline:none}
 
 /* Launch console: wide screens with a mouse */
 @media (min-width:960px) and (hover:hover){
-  .deck{position:relative;flex:1;display:grid;grid-template-columns:352px minmax(0,1fr);gap:14px;min-height:590px;max-height:800px}
+  .deck{position:relative;flex:1;display:grid;grid-template-columns:352px minmax(0,1fr);gap:14px;min-height:610px;max-height:800px}
   .rail{display:block}
   .rail.frame{border-width:30px;border-image-width:30px;grid-column:1;grid-row:1}
   .rail.frame::before{inset:-23px}
   .list{grid-column:1;grid-row:1;padding:30px 24px;align-self:center;z-index:1}
   .view{grid-column:2;grid-row:1}
-  .group ul{display:grid;grid-template-columns:none;gap:6px}
-  .group + .group{margin-top:20px}
+  .group ul{display:grid;grid-template-columns:none;gap:5px}
+  .group + .group{margin-top:16px}
   .app{background:none;border:0;clip-path:none}
   .row{padding-left:6px;background:linear-gradient(90deg,rgba(30,100,150,.42),rgba(10,40,66,.25));
     clip-path:polygon(0 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%)}
@@ -113,15 +122,18 @@ a:focus-visible{outline:none}
 }
 @media (min-width:960px) and (hover:hover) and (max-height:820px){
   header{padding:14px 0 10px}
-  .deck{min-height:480px}
-  .row{min-height:48px}
+  .deck{min-height:506px}
+  .row{min-height:41px}
+  .hex{width:34px;height:37px}
+  .hex svg{width:19px;height:19px}
+  .group ul{gap:4px}
   .group + .group{margin-top:12px}
   h2{margin-bottom:6px}
   footer{margin-top:12px}
   .dock{padding-block:18px 10px;gap:8px}
 }
-@media (min-width:700px) and (max-width:1010px){.group:first-child .app:last-child{grid-column:1/-1}}
-@media (min-width:960px) and (hover:hover){.group:first-child .app:last-child{grid-column:auto}}
+@media (min-width:700px) and (max-width:1010px){.app:last-child:nth-child(odd){grid-column:1/-1}}
+@media (min-width:960px) and (hover:hover){.app:last-child:nth-child(odd){grid-column:auto}}
 @media (max-width:959px),(hover:none){.view{display:none}.deck{padding-top:6px}}
 
 footer{margin-top:26px;position:relative}
@@ -152,13 +164,18 @@ footer{margin-top:26px;position:relative}
 <canvas id="sky" aria-hidden="true"></canvas>
 <header class="wrap">
   <h1>Ian McGonigal Software&nbsp;Portal</h1>
-  <p>Seven apps that run in your browser. Nothing to install.</p>
+  <p>Apps and games that run in your browser. Nothing to install.</p>
+  <div class="tabs" role="tablist" aria-label="Show">
+    <button role="tab" id="tab-software" aria-controls="set-software" aria-selected="true">Software</button>
+    <button role="tab" id="tab-games" aria-controls="set-games" aria-selected="false" tabindex="-1">Games</button>
+  </div>
 </header>
 
 <main class="wrap deck">
   <div class="rail frame" aria-hidden="true"></div>
   <div class="view frame" aria-hidden="true"></div>
   <div class="list">
+    <div class="set" id="set-software" role="tabpanel" aria-labelledby="tab-software">
     <section class="group">
       <h2>Make and play</h2>
       <ul>
@@ -175,7 +192,7 @@ footer{margin-top:26px;position:relative}
         <li class="app">
           <h3><a class="row" href="https://ianmcgo.github.io/CTC" target="_blank" rel="noopener"><span class="hex"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M3 16c-1.5 2 1 3 7 .5S22.5 9.5 21 8"/></svg></span>Classic Traveller</a></h3>
           <div class="panel">
-            <div class="shot"><img src="img/classic-traveller.webp" width="1100" height="688" alt="A Classic Traveller subsector map with worlds joined by trade routes"></div>
+            <div class="shot"><img src="img/classic-traveller.webp" width="1100" height="688" alt="A Classic Traveller subsector map with worlds joined by trade routes" loading="lazy"></div>
             <div class="brief">
               <p><b>Classic Traveller</b>Rules and charts for the classic science fiction RPG, with characters, ships and worlds made for you, and solo play. Works offline after your first visit.</p>
               <a class="btn go" href="https://ianmcgo.github.io/CTC" target="_blank" rel="noopener" aria-label="Launch Classic Traveller">Launch</a>
@@ -185,10 +202,20 @@ footer{margin-top:26px;position:relative}
         <li class="app">
           <h3><a class="row" href="https://ianmcgo.github.io/simple-producer/" target="_blank" rel="noopener"><span class="hex"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h10l4 4v14H5zM15 3v4h4M8 11h8M8 14h8M8 17h5"/></svg></span>Simple Producer</a></h3>
           <div class="panel">
-            <div class="shot"><img src="img/simple-producer.webp" width="1100" height="688" alt="A page being laid out in Simple Producer, with a title, body text, a side box and a table"></div>
+            <div class="shot"><img src="img/simple-producer.webp" width="1100" height="688" alt="A page being laid out in Simple Producer, with a title, body text, a side box and a table" loading="lazy"></div>
             <div class="brief">
               <p><b>Simple Producer</b>Lay out printed pages with text, images and tables. Start blank or build over a PDF or Word file, then print or save as PDF.</p>
               <a class="btn go" href="https://ianmcgo.github.io/simple-producer/" target="_blank" rel="noopener" aria-label="Launch Simple Producer">Launch</a>
+            </div>
+          </div>
+        </li>
+        <li class="app">
+          <h3><a class="row" href="https://ianmcgo.github.io/avtc/" target="_blank" rel="noopener"><span class="hex"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l8.5 5v9l-8.5 5-8.5-5v-9zM3.5 7.5l8.5 5 8.5-5M12 12.5v9"/></svg></span>AVTC</a></h3>
+          <div class="panel">
+            <div class="shot"><img src="img/avtc.webp" width="1100" height="688" alt="The AVTC news page, listing meetups and recent games" loading="lazy"></div>
+            <div class="brief">
+              <p><b>AVTC</b>The app for the Antelope Valley Tabletop Club. See club news, plan meetups, find someone to play, and keep your battle record.</p>
+              <a class="btn go" href="https://ianmcgo.github.io/avtc/" target="_blank" rel="noopener" aria-label="Launch AVTC">Launch</a>
             </div>
           </div>
         </li>
@@ -198,9 +225,19 @@ footer{margin-top:26px;position:relative}
       <h2>Quick tools</h2>
       <ul>
         <li class="app">
+          <h3><a class="row" href="https://ianmcgo.github.io/PDF-Editor/" target="_blank" rel="noopener"><span class="hex"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h9l5 5v13H5zM14 3v5h5M9 12l6 6M15 12l-6 6"/></svg></span>PDF Editor</a></h3>
+          <div class="panel">
+            <div class="shot"><img src="img/pdf-editor.webp" width="1100" height="688" alt="PDF Editor with an eight page file open and its pages ready to cut" loading="lazy"></div>
+            <div class="brief">
+              <p><b>PDF Editor</b>Cut pages out of a PDF. Click the pages or type a range, then download the result. Your file stays on your device.</p>
+              <a class="btn go" href="https://ianmcgo.github.io/PDF-Editor/" target="_blank" rel="noopener" aria-label="Launch PDF Editor">Launch</a>
+            </div>
+          </div>
+        </li>
+        <li class="app">
           <h3><a class="row" href="https://ianmcgo.github.io/Video-to-Gif/" target="_blank" rel="noopener"><span class="hex"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM7 5v14M17 5v14M3 9.5h4M3 14.5h4M17 9.5h4M17 14.5h4"/></svg></span>Video to GIF</a></h3>
           <div class="panel">
-            <div class="shot"><img src="img/video-to-gif.webp" width="1140" height="855" alt="Video to GIF with a clip loaded and ready to trim"></div>
+            <div class="shot"><img src="img/video-to-gif.webp" width="1140" height="855" alt="Video to GIF with a clip loaded and ready to trim" loading="lazy"></div>
             <div class="brief">
               <p><b>Video to GIF</b>Trim a clip from a video, set the size and frame rate, and download it as a GIF.</p>
               <a class="btn go" href="https://ianmcgo.github.io/Video-to-Gif/" target="_blank" rel="noopener" aria-label="Launch Video to GIF">Launch</a>
@@ -210,7 +247,7 @@ footer{margin-top:26px;position:relative}
         <li class="app">
           <h3><a class="row" href="https://ianmcgo.github.io/AnyFlip-Downloader/" target="_blank" rel="noopener"><span class="hex"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-3-2-6-2-9-1v13c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1zM12 6v13"/></svg></span>AnyFlip to PDF</a></h3>
           <div class="panel">
-            <div class="shot"><img src="img/anyflip-to-pdf.webp" width="1140" height="855" alt="AnyFlip to PDF, with a box for the book link"></div>
+            <div class="shot"><img src="img/anyflip-to-pdf.webp" width="1140" height="855" alt="AnyFlip to PDF, with a box for the book link" loading="lazy"></div>
             <div class="brief">
               <p><b>AnyFlip to PDF</b>Paste an AnyFlip book link, choose the pages, and save them as a PDF. For books you own or may download.</p>
               <a class="btn go" href="https://ianmcgo.github.io/AnyFlip-Downloader/" target="_blank" rel="noopener" aria-label="Launch AnyFlip to PDF">Launch</a>
@@ -220,7 +257,7 @@ footer{margin-top:26px;position:relative}
         <li class="app">
           <h3><a class="row" href="https://ianmcgo.github.io/WOWHead-Quest-Printer/" target="_blank" rel="noopener"><span class="hex"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3h4l-.7 11h-2.6zM10.3 17.5h3.4V21h-3.4z"/></svg></span>Quest Page Printer</a></h3>
           <div class="panel">
-            <div class="shot"><img src="img/quest-page-printer.webp" width="1140" height="855" alt="Quest Page Printer, with its bookmark button and a box for a saved page"></div>
+            <div class="shot"><img src="img/quest-page-printer.webp" width="1140" height="855" alt="Quest Page Printer, with its bookmark button and a box for a saved page" loading="lazy"></div>
             <div class="brief">
               <p><b>Quest Page Printer</b>Turn Wowhead quest pages into clean pages you can print or save as PDF.</p>
               <a class="btn go" href="https://ianmcgo.github.io/WOWHead-Quest-Printer/" target="_blank" rel="noopener" aria-label="Launch Quest Page Printer">Launch</a>
@@ -230,7 +267,7 @@ footer{margin-top:26px;position:relative}
         <li class="app">
           <h3><a class="row" href="https://ianmcgo.github.io/Card-Border-Cropper/" target="_blank" rel="noopener"><span class="hex"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2v15h15M2 7h15v15"/></svg></span>MTG Border Cropper</a></h3>
           <div class="panel">
-            <div class="shot"><img src="img/border-cropper.webp" width="1140" height="855" alt="MTG Border Cropper with a sample card loaded"></div>
+            <div class="shot"><img src="img/border-cropper.webp" width="1140" height="855" alt="MTG Border Cropper with a sample card loaded" loading="lazy"></div>
             <div class="brief">
               <p><b>MTG Border Cropper</b>Drop in Magic card scans and the borders are found and trimmed off, one card or a whole batch.</p>
               <a class="btn go" href="https://ianmcgo.github.io/Card-Border-Cropper/" target="_blank" rel="noopener" aria-label="Launch MTG Border Cropper">Launch</a>
@@ -239,6 +276,99 @@ footer{margin-top:26px;position:relative}
         </li>
       </ul>
     </section>
+    </div>
+    <div class="set" id="set-games" role="tabpanel" aria-labelledby="tab-games" hidden>
+    <section class="group">
+      <h2>Video games</h2>
+      <ul>
+        <li class="app on">
+          <h3><a class="row" href="https://ianmcgo.github.io/Dogear-Duel/" target="_blank" rel="noopener"><span class="hex"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v4h4M9 13l3-3 3 3-3 4z"/></svg></span>Dogear Duel</a></h3>
+          <div class="panel">
+            <div class="shot"><img src="img/dogear-duel.webp" width="1100" height="688" alt="The Dogear Duel title screen, a pop-up storybook with a cardboard bear" loading="lazy"></div>
+            <div class="brief">
+              <p><b>Dogear Duel</b>A card battle game inside a pop-up storybook. Take a deck through ten dungeons, each guarded by a rival, and try not to lose your best cards for good.</p>
+              <a class="btn go" href="https://ianmcgo.github.io/Dogear-Duel/" target="_blank" rel="noopener" aria-label="Launch Dogear Duel">Launch</a>
+            </div>
+          </div>
+        </li>
+        <li class="app">
+          <h3><a class="row" href="https://ianmcgo.github.io/Untitled-Solo-MMO" target="_blank" rel="noopener"><span class="hex"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 3l-1 5-9 9-2-2 9-9zM5 13l6 6M7 17l-4 4"/></svg></span>Leid'anav Reborn</a></h3>
+          <div class="panel">
+            <div class="shot"><img src="img/leidanav-reborn.webp" width="1100" height="688" alt="A hero in Leid'anav Reborn standing in a walled market town" loading="lazy"></div>
+            <div class="brief">
+              <p><b>Leid'anav Reborn</b>An old-school fantasy MMO you can play solo. Explore, take quests, learn jobs, craft gear and hire companions to fight beside you. Needs an account.</p>
+              <a class="btn go" href="https://ianmcgo.github.io/Untitled-Solo-MMO" target="_blank" rel="noopener" aria-label="Launch Leid'anav Reborn">Launch</a>
+            </div>
+          </div>
+        </li>
+        <li class="app">
+          <h3><a class="row" href="https://ianmcgo.github.io/FreeSpace-4X/" target="_blank" rel="noopener"><span class="hex"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="2.5"/><path d="M12 5c5 0 8 3 8 7M12 19c-5 0-8-3-8-7M5 6h.01M19 18h.01"/></svg></span>FreeSpace 4x</a></h3>
+          <div class="panel">
+            <div class="shot"><img src="img/freespace-4x.webp" width="1100" height="628" alt="Planets and fleets on the FreeSpace 4x star map in 3D" loading="lazy"></div>
+            <div class="brief">
+              <p><b>FreeSpace 4x</b>Build a space empire. Explore the galaxy, settle worlds, research technology and design your own warships, alone or in multiplayer.</p>
+              <a class="btn go" href="https://ianmcgo.github.io/FreeSpace-4X/" target="_blank" rel="noopener" aria-label="Launch FreeSpace 4x">Launch</a>
+            </div>
+          </div>
+        </li>
+        <li class="app">
+          <h3><a class="row" href="https://ianmcgo.github.io/void_drift/" target="_blank" rel="noopener"><span class="hex"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 9 6 6-6-1-3 5-3-5-6 1 6-6z"/></svg></span>Void Drift</a></h3>
+          <div class="panel">
+            <div class="shot"><img src="img/void-drift.webp" width="1100" height="688" alt="The Void Drift title screen over a field of asteroids" loading="lazy"></div>
+            <div class="brief">
+              <p><b>Void Drift</b>Fly your own ship through an online galaxy. Mine asteroids, fight pirates, take contracts and trade between stations. In beta, and needs an account.</p>
+              <a class="btn go" href="https://ianmcgo.github.io/void_drift/" target="_blank" rel="noopener" aria-label="Launch Void Drift">Launch</a>
+            </div>
+          </div>
+        </li>
+        <li class="app">
+          <h3><a class="row" href="https://ianmcgo.github.io/lilysaurus/" target="_blank" rel="noopener"><span class="hex"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c4 0 7 6 7 11a7 7 0 0 1-14 0c0-5 3-11 7-11zM5.5 12l3 2 3.5-3 3.5 3 3-2"/></svg></span>Lilysaurus</a></h3>
+          <div class="panel">
+            <div class="shot"><img src="img/lilysaurus.webp" width="1100" height="688" alt="The Lilysaurus title screen with a smiling green dinosaur" loading="lazy"></div>
+            <div class="brief">
+              <p><b>Lilysaurus</b>A dinosaur reading game for young kids. Find letters, hear sounds, spell words, and hatch new dinos along the way.</p>
+              <a class="btn go" href="https://ianmcgo.github.io/lilysaurus/" target="_blank" rel="noopener" aria-label="Launch Lilysaurus">Launch</a>
+            </div>
+          </div>
+        </li>
+        <li class="app">
+          <h3><a class="row" href="https://maunderingcabal.itch.io/textversedemo" target="_blank" rel="noopener"><span class="hex"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v16H3zM7 9l3 3-3 3M12 16h5"/></svg></span>TextVerse Demo</a></h3>
+          <div class="panel">
+            <div class="shot"><img src="img/textverse.webp" width="1100" height="558" alt="Four hand-drawn scenes from TextVerse: asteroids, a warp gate, a tow operator and a market" loading="lazy"></div>
+            <div class="brief">
+              <p><b>TextVerse Demo</b>A text adventure RPG in space with hand-drawn art. Mine asteroids and try to pay off your ship before the bank takes it back.</p>
+              <a class="btn go" href="https://maunderingcabal.itch.io/textversedemo" target="_blank" rel="noopener" aria-label="Launch TextVerse Demo">Launch</a>
+            </div>
+          </div>
+        </li>
+      </ul>
+    </section>
+    <section class="group">
+      <h2>Tabletop games</h2>
+      <ul>
+        <li class="app">
+          <h3><a class="row" href="https://ianmcgo.github.io/Mantic-Portal" target="_blank" rel="noopener"><span class="hex"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l8 3v7c0 5-4 8-8 10-4-2-8-5-8-10V5zM12 6v11M8 10h8"/></svg></span>Mantic Portal</a></h3>
+          <div class="panel">
+            <div class="shot"><img src="img/mantic-portal.webp" width="1100" height="688" alt="The Epic Warpath army builder with an Enforcers list started" loading="lazy"></div>
+            <div class="brief">
+              <p><b>Mantic Portal</b>Army builders for Mantic tabletop games such as Epic Warpath, Firefight, Deadzone and Kings of War, with rules and a dice roller.</p>
+              <a class="btn go" href="https://ianmcgo.github.io/Mantic-Portal" target="_blank" rel="noopener" aria-label="Launch Mantic Portal">Launch</a>
+            </div>
+          </div>
+        </li>
+        <li class="app">
+          <h3><a class="row" href="https://ianmcgo.github.io/xwing" target="_blank" rel="noopener"><span class="hex"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5l16 14M20 5L4 19M12 8v8M4 3v4M20 3v4M4 17v4M20 17v4"/></svg></span>X-Wing HotAC Cockpit</a></h3>
+          <div class="panel">
+            <div class="shot"><img src="img/xwing-cockpit.webp" width="1100" height="688" alt="The X-Wing HotAC Cockpit start page, ready to create a pilot" loading="lazy"></div>
+            <div class="brief">
+              <p><b>X-Wing HotAC Cockpit</b>Run a Heroes of the Aturi Cluster campaign for the X-Wing miniatures game. Create pilots and look up ships, cards, rules and enemy AI.</p>
+              <a class="btn go" href="https://ianmcgo.github.io/xwing" target="_blank" rel="noopener" aria-label="Launch X-Wing HotAC Cockpit">Launch</a>
+            </div>
+          </div>
+        </li>
+      </ul>
+    </section>
+    </div>
   </div>
 </main>
 
@@ -248,7 +378,7 @@ footer{margin-top:26px;position:relative}
       <a class="btn gold" href="https://www.patreon.com/cw/ianmcg" target="_blank" rel="noopener">Support on Patreon</a>
       <a class="btn" href="https://ianmcgo.github.io/website/" target="_blank" rel="noopener">Visit my website</a>
     </div>
-    <p class="fine">Created by Ian McGonigal. Not affiliated with AnyFlip, Wowhead, Blizzard, Wizards of the Coast or the publishers of Traveller.</p>
+    <p class="fine">Created by Ian McGonigal. Fan tools here are unofficial and not affiliated with the companies whose games and sites they support.</p>
   </div>
 </footer>
 
@@ -257,6 +387,31 @@ footer{margin-top:26px;position:relative}
 const apps = [...document.querySelectorAll('.app')];
 const show = app => { if (!app.classList.contains('on')) apps.forEach(a => a.classList.toggle('on', a === app)); };
 let wait;
+
+// Software and Games tabs. A link ending in #games opens on the games.
+const tabs = [...document.querySelectorAll('[role=tab]')];
+const pick = id => {
+  clearTimeout(wait);
+  for (const t of tabs) {
+    const on = t.getAttribute('aria-controls') === id;
+    t.setAttribute('aria-selected', on);
+    t.tabIndex = on ? 0 : -1;
+    document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+  }
+  show(document.querySelector(`#${id} .app`));
+};
+const fromHash = () => pick(location.hash === '#games' ? 'set-games' : 'set-software');
+for (const t of tabs) {
+  t.addEventListener('click', () => { const id = t.getAttribute('aria-controls'); pick(id); history.replaceState(null, '', '#' + id.slice(4)); });
+  t.addEventListener('keydown', e => {
+    if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+    const other = tabs[(tabs.indexOf(t) + 1) % tabs.length];
+    other.click(); other.focus();
+  });
+}
+addEventListener('hashchange', fromHash);
+if (location.hash) fromHash();
+
 for (const app of apps) {
   const row = app.querySelector('.row');
   // The short delay lets the pointer cross other rows on its way to the Launch button.
